@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each $n\\in\\{0,1,2,\\ldots\\}$, a Cayley permutation of length $n$ is a word $w_1\\cdots w_n$ whose distinct letters are exactly $\\{1,\\ldots,k\\}$ for some $0\\le k\\le n$.",
+      "id": "cayley-alphabets",
+      "lean_fragment": "  let count (n : ℕ) : ℕ :=\n    Nat.card {w : (Σ k : ℕ, Fin n → Fin k) //\n      Function.Surjective w.2 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The count ranges over all such alphabets and includes the unique empty word at $n=0$.",
+      "id": "unique-empty-word",
+      "lean_fragment": "  let count (n : ℕ) : ℕ :=\n    Nat.card {w : (Σ k : ℕ, Fin n → Fin k) //\n      Function.Surjective w.2 ∧\n        ¬ (∃ i j l : Fin n, i < j ∧ j < l ∧\n          w.2 l < w.2 i ∧ w.2 i < w.2 j)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The word avoids $231$ if there are no indices $1\\le i<j<\\ell\\le n$ with $w_\\ell<w_i<w_j$.",
+      "id": "avoidance-order",
+      "lean_fragment": "        ¬ (∃ i j l : Fin n, i < j ∧ j < l ∧\n          w.2 l < w.2 i ∧ w.2 i < w.2 j)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Find an explicit expression for their exponential generating function $F(x)=\\sum_{n\\ge 0} a_n x^n/n!$.",
+      "id": "exponential-series",
+      "lean_fragment": "HasSum (fun n : ℕ => (count n : ℝ) * x ^ n / (Nat.factorial n : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target asks for the following definite-integral evaluation, with the series converging to the indicated value for every $x\\in\\mathbb R$.",
+      "id": "real-convergence",
+      "lean_fragment": "  ∀ x : ℝ,\n    HasSum (fun n : ℕ => (count n : ℝ) * x ^ n / (Nat.factorial n : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nF(x)=\\frac12+\\frac{e^x}{4}+\\frac{1}{8\\pi}\n\\int_{4-2\\sqrt{2}}^{4+2\\sqrt{2}}\\frac{e^{tx}\\sqrt{8-(t-4)^2}}{t-1}\\,dt.\n$$",
+      "id": "integral-value",
+      "lean_fragment": "      ((1 : ℝ) / 2 + Real.exp x / 4 +\n        (1 / (8 * Real.pi)) *\n          MeasureTheory.integral\n            (MeasureTheory.Measure.restrict\n              (MeasureTheory.MeasureSpace.volume : MeasureTheory.Measure ℝ)\n              (Set.Icc (4 - radius) (4 + radius)))\n            (fun t : ℝ => Real.exp (t * x) * Real.sqrt (8 - (t - 4) ^ 2) / (t - 1)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b9dfa694a567047cc8f5367d85e936df2fdfeefe",
+  "reading": {
+    "en": {
+      "contribution": "The registration fixes a definite integral with an elementary integrand as a candidate answer. The positive direction requires the factorial normalized series to converge to the indicated value at every real argument.",
+      "credit": "Giulio Cerbai, Anders Claesson, Dana C. Ernst and Hannah Golab posed the question in their journal article and gave the species equation and counting recurrence. Their ordinary generating series uses results of Chen, Dai and Zhou and of Kasraoui. The definite integral is the candidate supplied in this registration.",
+      "motivation": "An explicit exponential generating function packages the counts of Cayley permutations avoiding the pattern two three one, simultaneously for every length.",
+      "statement": "Let $a_n$ be the number of Cayley permutations of length $n$ avoiding the pattern $231$. Find an explicit expression for their exponential generating function $F(x)=\\sum_{n\\ge 0} a_n x^n/n!$. The Lean target asks for the following definite-integral evaluation, with the series converging to the indicated value for every $x\\in\\mathbb R$.\n\n$$\nF(x)=\\frac12+\\frac{e^x}{4}+\\frac{1}{8\\pi}\n\\int_{4-2\\sqrt{2}}^{4+2\\sqrt{2}}\\frac{e^{tx}\\sqrt{8-(t-4)^2}}{t-1}\\,dt.\n$$",
+      "title": "The exponential generating function for Cayley permutations avoiding 231"
+    },
+    "zh": {
+      "contribution": "本次登记把一个具有初等被积函数的定积分固定为候选答案。正向命题要求按阶乘归一化的级数在每个实数处都收敛到所示值。",
+      "credit": "Giulio Cerbai、Anders Claesson、Dana C. Ernst 和 Hannah Golab 在期刊论文里提出该问题，并给出组合种方程与计数递推。文中的普通生成函数结合了 Chen、Dai、Zhou 与 Kasraoui 的成果。定积分是本次录题给出的候选表达式。",
+      "motivation": "显式指数生成函数把所有长度的、规避二三一模式的 Cayley 排列计数统一在同一个函数中。",
+      "statement": "设 $a_n$ 为长度 $n$ 且规避模式 $231$ 的 Cayley 排列个数。求其指数生成函数 $F(x)=\\sum_{n\\ge 0} a_n x^n/n!$ 的显式表达式。Lean 目标采用下列定积分表达式，要求该级数对每个 $x\\in\\mathbb R$ 都收敛到所示值。\n\n$$\nF(x)=\\frac12+\\frac{e^x}{4}+\\frac{1}{8\\pi}\n\\int_{4-2\\sqrt{2}}^{4+2\\sqrt{2}}\\frac{e^{tx}\\sqrt{8-(t-4)^2}}{t-1}\\,dt.\n$$",
+      "title": "规避 231 模式的 Cayley 排列的指数生成函数"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-080424-C850-CayleyPermutationsAvoiding231ExponentialGeneratingFunction",
+  "review_scope": {
+    "boundary_cases": "The unique empty word is counted at length zero. The first two positive lengths admit no forbidden triple. The denominator of the integrand stays positive and the square root vanishes at the endpoints.",
+    "correspondence": {
+      "conclusion": "The factorial normalized count series has the displayed sum, consisting of a half constant, a quarter exponential term and a definite integral with an elementary integrand.",
+      "correspondence": "The finite ordinal coding is a shift of the one based word coordinates. The cardinality, normalization, real summation and integral then reproduce the frozen mathematical statement.",
+      "definitions": "A Cayley word uses each letter of an initial interval of positive integers. The particular pattern occurs exactly when three increasingly indexed letters have middle, highest and lowest ranks, respectively.",
+      "hypotheses": "For each length the count ranges over all surjective words with no such triple. The numerical argument of the series is an arbitrary real number.",
+      "reviewer": "site-review-9hGVEutqaVdQp1vw9gN2PGhQq3Awrg0OnEb2-NRy_8Q",
+      "scope": "The original question asks for an expression without specifying a class of answers. The registration chooses one explicit real analytic evaluation for exactly the same avoidance counts.",
+      "source_statement": "The journal asks for an expression for the full exponential generating series of Cayley permutations avoiding the pattern two three one in Section Seven, immediately after Equation Twelve."
+    },
+    "dependencies": "The frozen target imports Mathlib. The original paper identifies the combinatorial counts and exponential series convention, and records an ordinary series as background for the candidate evaluation.",
+    "domains": "Lengths and alphabet sizes are natural numbers, positions and letters are finite ordinals, and the generating function argument and the integration variable are real.",
+    "nonvacuity": "Every real argument is in scope, and the count is nonzero already at the empty word. The integral interval has strictly positive length.",
+    "preparer": "site-publication-b9dfa694a567047cc8f5367d85e936df2fdfeefe",
+    "reviewer": "site-review-9hGVEutqaVdQp1vw9gN2PGhQq3Awrg0OnEb2-NRy_8Q",
+    "source_sha256": "1eb353add78e42868df9cc39c83a84dbe6d7f38af3e1be0a0fc539dbe4c2212d",
+    "target_digest": "543efb7901dde7fa02e7c3719e0efb31fbb002f67e8b5c63ff9ec962d0a393d8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Giulio Cerbai",
+      "Anders Claesson",
+      "Dana C. Ernst",
+      "Hannah Golab"
+    ],
+    "locator": "Section Seven, printed page 292, paragraph immediately after Equation Twelve.",
+    "path": "README.md",
+    "prior_credit": "Cerbai, Claesson, Ernst, and Golab describe the unresolved exponential generating function in Section Seven. Their Equation Six gives the ordinary generating function by combining results of Chen, Dai, and Zhou with Kasraoui. Their propositions in Section Six give a species equation and a coefficient recurrence. The definite-integral evaluation in the Lean target is derived for this submission from the ordinary generating function.",
+    "revision": "b9dfa694a567047cc8f5367d85e936df2fdfeefe",
+    "sha256": "1eb353add78e42868df9cc39c83a84dbe6d7f38af3e1be0a0fc539dbe4c2212d"
+  },
+  "source_digest": "1eb353add78e42868df9cc39c83a84dbe6d7f38af3e1be0a0fc539dbe4c2212d",
+  "sources": {
+    "README.md": {
+      "sha256": "1eb353add78e42868df9cc39c83a84dbe6d7f38af3e1be0a0fc539dbe4c2212d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let count (n : ℕ) : ℕ :=\n    Nat.card {w : (Σ k : ℕ, Fin n → Fin k) //\n      Function.Surjective w.2 ∧\n        ¬ (∃ i j l : Fin n, i < j ∧ j < l ∧\n          w.2 l < w.2 i ∧ w.2 i < w.2 j)}\n  let radius : ℝ := 2 * Real.sqrt 2\n  ∀ x : ℝ,\n    HasSum (fun n : ℕ => (count n : ℝ) * x ^ n / (Nat.factorial n : ℝ))\n      ((1 : ℝ) / 2 + Real.exp x / 4 +\n        (1 / (8 * Real.pi)) *\n          MeasureTheory.integral\n            (MeasureTheory.Measure.restrict\n              (MeasureTheory.MeasureSpace.volume : MeasureTheory.Measure ℝ)\n              (Set.Icc (4 - radius) (4 + radius)))\n            (fun t : ℝ => Real.exp (t * x) * Real.sqrt (8 - (t - 4) ^ 2) / (t - 1)))\n",
+    "state": "preparing",
+    "target_digest": "543efb7901dde7fa02e7c3719e0efb31fbb002f67e8b5c63ff9ec962d0a393d8"
+  },
+  "target_id": "proposition"
+}
