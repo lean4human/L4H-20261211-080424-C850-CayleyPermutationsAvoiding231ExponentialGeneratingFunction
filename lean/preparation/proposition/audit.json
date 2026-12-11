@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Length zero forces the alphabet size to be zero. At length one the only surjective word uses the singleton alphabet.",
+      "clause": "cayley-alphabets",
+      "conclusion": "The subtype counts each qualifying word in its unique alphabet size, including Cayley words with repeated letters.",
+      "definitions": "The order preserving shift by one identifies each finite zero based ordinal with the corresponding one based positions or letters.",
+      "dependencies": "The encoding uses natural numbers, finite ordinals, dependent pairs and ordinary cardinality from Mathlib.",
+      "hypotheses": "Surjectivity ensures that every letter occurs and implies the alphabet has at most as many letters as the word has positions.",
+      "nonvacuity": "For each fixed length the allowed alphabet sizes are bounded and each function type is finite, so the cardinality counts a finite set.",
+      "quantifiers": "The counting function applies to every natural length and takes the dependent union over natural alphabet sizes.",
+      "scope_and_credit": "This is the entire Cayley class of the journal definition in Section Three, printed page 278.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty word is retained at length zero. At positive length a function into the empty alphabet is impossible.",
+      "clause": "unique-empty-word",
+      "conclusion": "There is exactly one empty avoider, yielding the constant term one after division by the factorial of zero.",
+      "definitions": "At length zero the domain is empty and there is exactly one function from it to the empty alphabet.",
+      "dependencies": "This follows directly from the finite ordinal and surjective function definitions in the frozen Lean target.",
+      "hypotheses": "Surjectivity forces the alphabet to be empty, and no ordered triple of positions can occur in the empty domain.",
+      "nonvacuity": "The empty word witnesses a nonempty counting class at length zero and anchors its initial value.",
+      "quantifiers": "The sum starts at natural index zero and counts the union over every alphabet size at that index.",
+      "scope_and_credit": "The unique empty word is explicit in the case analysis on page 285 and the initial value on page 286.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lengths zero, one and two cannot contain an ordered triple, so every Cayley word at those lengths avoids the pattern.",
+      "clause": "avoidance-order",
+      "conclusion": "Negating existence selects exactly the avoiders, with no adjacency or primitiveness restriction on the word.",
+      "definitions": "For pattern two three one, the third value is smallest, the first is intermediate, and the second is largest.",
+      "dependencies": "Strict order on each finite ordinal gives the same comparisons after shifting all positions and letters by one.",
+      "hypotheses": "The positions and values are both strictly ordered. Equal values are compatible with the word but cannot witness this pattern.",
+      "nonvacuity": "The Cayley word two three one is excluded by its three positions, whereas the constant word of its length is retained.",
+      "quantifiers": "The existential scans all triples of positions in the word, with two strict comparisons imposing their order.",
+      "scope_and_credit": "This specializes the containment definition on page 280 to the pattern named in the original question on page 292.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero the power and the factorial are both one, giving the term for the unique empty word.",
+      "clause": "exponential-series",
+      "conclusion": "The summand is the factorial normalized generating coefficient of the full avoidance class multiplied by the corresponding power.",
+      "definitions": "The summand converts the natural count and factorial to reals, multiplies by the argument to the index power, and divides by factorial.",
+      "dependencies": "The series uses the function count from the same definition, with real arithmetic and the Mathlib notion of summation.",
+      "hypotheses": "A factorial of any natural index is positive, so the displayed normalization is defined at every included length.",
+      "nonvacuity": "The first three counts are one, one and three. These give a nonzero series and distinguish the factorial normalization at degree two.",
+      "quantifiers": "Every natural index occurs once in the real series for each real argument in the enclosing universal proposition.",
+      "scope_and_credit": "Printed page 275 defines the exponential convention. Equation Six on page 288 provides the ordinary series for these counts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the natural index zero contributes one and all positive index terms vanish.",
+      "clause": "real-convergence",
+      "conclusion": "The registered positive statement requires convergence and the stated evaluation together at every real argument.",
+      "definitions": "HasSum states that the series indexed by the natural lengths converges to the specified real value.",
+      "dependencies": "The target uses Mathlib topological summation. The all real evaluation is the concrete analytic answer fixed by the registration.",
+      "hypotheses": "No sign, magnitude, or convergence radius restriction is placed on the real argument.",
+      "nonvacuity": "The universally quantified assertion has concrete instances and is not conditional on an uninhabited hypothesis.",
+      "quantifiers": "The outer quantifier is universal over real arguments, including zero and negative numbers.",
+      "scope_and_credit": "The journal names the exponential generating series. The registration makes its proposed analytic realization explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The radicand vanishes at both endpoints and is nonnegative between them. These endpoints cause no pole.",
+      "clause": "integral-value",
+      "conclusion": "The value includes the half constant, the quarter exponential term, and the restricted integral multiplied by the reciprocal of eight times pi.",
+      "definitions": "The real exponential and nonnegative square root use the displayed integrand and Lebesgue volume restricted to the interval.",
+      "dependencies": "The measure is real volume restricted to the closed interval. The endpoint choice preserves the displayed definite integral.",
+      "hypotheses": "The right endpoint exceeds the left endpoint. The lower endpoint exceeds one, so the denominator is positive throughout the interval.",
+      "nonvacuity": "The interval has positive length and the integrand is positive in its interior. The real parameter remains unrestricted.",
+      "quantifiers": "The evaluation is for an arbitrary real argument. The integral variable ranges over the entire closed real interval shown.",
+      "scope_and_credit": "The integral is the registration’s candidate answer to the four authors’ open request. Their Equation Six is ordinary generating series background.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "475bf1e697880442db4e3383f4e6e7767067d1814d25ecfd7a04e25085908306",
+  "repository": "lean4human/L4H-20261211-080424-C850-CayleyPermutationsAvoiding231ExponentialGeneratingFunction",
+  "reviewer_operation": "site-review-9hGVEutqaVdQp1vw9gN2PGhQq3Awrg0OnEb2-NRy_8Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The journal paragraph after Equation Twelve identifies the full Cayley avoidance class and asks for an expression for its exponential series. The definition and avoidance clauses cover every length and every alphabet, including the empty word. The series and value clauses cover factorial normalization, convergence at every real argument, and the complete registered expression. The adjacent primitive ordinary generating series and the separate maximum letter conjectures concern different questions.",
+  "source_digest": "1eb353add78e42868df9cc39c83a84dbe6d7f38af3e1be0a0fc539dbe4c2212d",
+  "target_id": "proposition"
+}
