@@ -24,6 +24,30 @@
           "value": "这个显式表达式以初等被积函数的定积分给出整个模式规避类的指数生成函数。"
         }
       },
+      "review": {
+        "boundary_cases": "The unique empty word is counted at length zero. The first two positive lengths admit no forbidden triple. The denominator of the integrand stays positive and the square root vanishes at the endpoints.",
+        "correspondence": {
+          "conclusion": "The factorial normalized count series has the displayed sum, consisting of a half constant, a quarter exponential term and a definite integral with an elementary integrand.",
+          "correspondence": "The finite ordinal coding is a shift of the one based word coordinates. The cardinality, normalization, real summation and integral then reproduce the frozen mathematical statement.",
+          "definitions": "A Cayley word uses each letter of an initial interval of positive integers. The particular pattern occurs exactly when three increasingly indexed letters have middle, highest and lowest ranks, respectively.",
+          "hypotheses": "For each length the count ranges over all surjective words with no such triple. The numerical argument of the series is an arbitrary real number.",
+          "reviewer": "site-review-9hGVEutqaVdQp1vw9gN2PGhQq3Awrg0OnEb2-NRy_8Q",
+          "scope": "The original question asks for an expression without specifying a class of answers. The registration chooses one explicit real analytic evaluation for exactly the same avoidance counts.",
+          "source_statement": "The journal asks for an expression for the full exponential generating series of Cayley permutations avoiding the pattern two three one in Section Seven, immediately after Equation Twelve."
+        },
+        "dependencies": "The frozen target imports Mathlib. The original paper identifies the combinatorial counts and exponential series convention, and records an ordinary series as background for the candidate evaluation.",
+        "domains": "Lengths and alphabet sizes are natural numbers, positions and letters are finite ordinals, and the generating function argument and the integration variable are real.",
+        "evidence": {
+          "audit_sha256": "f965d543eb9093596b30399338988a6054ac7e2204f2bad217720ede071d51e6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "475bf1e697880442db4e3383f4e6e7767067d1814d25ecfd7a04e25085908306"
+        },
+        "nonvacuity": "Every real argument is in scope, and the count is nonzero already at the empty word. The integral interval has strictly positive length.",
+        "preparer": "site-publication-b9dfa694a567047cc8f5367d85e936df2fdfeefe",
+        "reviewer": "site-review-9hGVEutqaVdQp1vw9gN2PGhQq3Awrg0OnEb2-NRy_8Q",
+        "source_sha256": "1eb353add78e42868df9cc39c83a84dbe6d7f38af3e1be0a0fc539dbe4c2212d",
+        "target_digest": "543efb7901dde7fa02e7c3719e0efb31fbb002f67e8b5c63ff9ec962d0a393d8"
+      },
       "source": {
         "authors": [
           "Giulio Cerbai",
@@ -37,7 +61,7 @@
         "revision": "b9dfa694a567047cc8f5367d85e936df2fdfeefe",
         "sha256": "1eb353add78e42868df9cc39c83a84dbe6d7f38af3e1be0a0fc539dbe4c2212d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "543efb7901dde7fa02e7c3719e0efb31fbb002f67e8b5c63ff9ec962d0a393d8"
     }
   }
