@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-080424-C850-CayleyPermutationsAvoiding231ExponentialGeneratingFunction",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a_n$ be the number of Cayley permutations of length $n$ avoiding the pattern $231$. Find an explicit expression for their exponential generating function $F(x)=\\sum_{n\\ge 0} a_n x^n/n!$. The Lean target asks for the following definite-integral evaluation, with the series converging to the indicated value for every $x\\in\\mathbb R$.\n\n$$\nF(x)=\\frac12+\\frac{e^x}{4}+\\frac{1}{8\\pi}\n\\int_{4-2\\sqrt{2}}^{4+2\\sqrt{2}}\\frac{e^{tx}\\sqrt{8-(t-4)^2}}{t-1}\\,dt.\n$$",
+          "title": "The exponential generating function for Cayley permutations avoiding 231",
+          "value": "The explicit evaluation gives the exponential generating function for the full pattern avoidance class as a definite integral with an elementary integrand."
+        },
+        "zh": {
+          "statement": "设 $a_n$ 为长度 $n$ 且规避模式 $231$ 的 Cayley 排列个数。求其指数生成函数 $F(x)=\\sum_{n\\ge 0} a_n x^n/n!$ 的显式表达式。Lean 目标采用下列定积分表达式，要求该级数对每个 $x\\in\\mathbb R$ 都收敛到所示值。\n\n$$\nF(x)=\\frac12+\\frac{e^x}{4}+\\frac{1}{8\\pi}\n\\int_{4-2\\sqrt{2}}^{4+2\\sqrt{2}}\\frac{e^{tx}\\sqrt{8-(t-4)^2}}{t-1}\\,dt.\n$$",
+          "title": "规避 231 模式的 Cayley 排列的指数生成函数",
+          "value": "这个显式表达式以初等被积函数的定积分给出整个模式规避类的指数生成函数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Giulio Cerbai",
+          "Anders Claesson",
+          "Dana C. Ernst",
+          "Hannah Golab"
+        ],
+        "locator": "Section Seven, printed page 292, paragraph immediately after Equation Twelve.",
+        "path": "README.md",
+        "prior_credit": "Cerbai, Claesson, Ernst, and Golab describe the unresolved exponential generating function in Section Seven. Their Equation Six gives the ordinary generating function by combining results of Chen, Dai, and Zhou with Kasraoui. Their propositions in Section Six give a species equation and a coefficient recurrence. The definite-integral evaluation in the Lean target is derived for this submission from the ordinary generating function.",
+        "revision": "b9dfa694a567047cc8f5367d85e936df2fdfeefe",
+        "sha256": "1eb353add78e42868df9cc39c83a84dbe6d7f38af3e1be0a0fc539dbe4c2212d"
+      },
+      "state": "preparing",
+      "target_digest": "543efb7901dde7fa02e7c3719e0efb31fbb002f67e8b5c63ff9ec962d0a393d8"
+    }
+  }
 }
